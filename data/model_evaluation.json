@@ -1,0 +1,14 @@
+{
+  "model": "HistGradientBoostingRegressor on log payments",
+  "training_target_year": 2023,
+  "training_feature_year": 2022,
+  "test_target_year": 2024,
+  "test_feature_year": 2023,
+  "train_rows": 145770,
+  "test_rows": 145349,
+  "mae": 2388.47,
+  "median_ae": 849.28,
+  "baseline_mae": 2342.99,
+  "baseline": "Previous provider-year payment, fallback state then national DRG median",
+  "warning": "Historical holdout; no causal or prospective claims. Rows without prior national DRG are excluded. Current-year volume and quality are not model features."
+}

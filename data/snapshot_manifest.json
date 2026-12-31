@@ -1,0 +1,66 @@
+{
+  "built_at": "2026-12-31T21:19:54.427352+00:00",
+  "counts": {
+    "hospitals": 5435,
+    "services": 501566,
+    "finance": 6026,
+    "cash_prices": 6679,
+    "service_peers": 44310
+  },
+  "sources": [
+    {
+      "dataset": "inpatient_2022",
+      "url": "https://data.cms.gov/sites/default/files/2024-05/7d1f4bcd-7dd9-4fd1-aa7f-91cd69e452d3/MUP_INP_RY24_P03_V10_DY22_PrvSvc.CSV",
+      "sha256": "8a648aef899396fcca2f9565f19c5121b8454e0d3fdbc7876012f6faaeefb643",
+      "bytes": 37882793
+    },
+    {
+      "dataset": "inpatient_2023",
+      "url": "https://data.cms.gov/sites/default/files/2025-05/ca1c9013-8c7c-4560-a4a1-28cf7e43ccc8/MUP_INP_RY25_P03_V10_DY23_PrvSvc.CSV",
+      "sha256": "2cbbf1516951d83c62ca4faafa7fe626fec3be9afb41e1e2129524c81c238632",
+      "bytes": 38116558
+    },
+    {
+      "dataset": "inpatient_2024",
+      "url": "https://data.cms.gov/sites/default/files/2026-04/828defb5-c9e6-4442-8c1b-f27bc0799daf/MUP_INP_RY26_P03_V10_DY24_PrvSvc.CSV",
+      "sha256": "2ab6da15be4cd47c4ecc05e0f54545e4493ee4eea58df626d1aa2e6b19b65e0d",
+      "bytes": 37976130
+    },
+    {
+      "dataset": "outpatient_2024",
+      "url": "https://data.cms.gov/sites/default/files/2026-06/794975f5-e335-4cbf-8e87-982c834a9639/MUP_OUT_RY26_P04_V10_DY24_Prov_Svc.csv",
+      "sha256": "f293918edbf675190c5ea76bbd1cdad06cca8ed4aea6ea922e34b5f28288aca7",
+      "bytes": 28075954
+    },
+    {
+      "dataset": "cost_2024",
+      "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+      "sha256": "bde32414133a7b4ae0bb092654f805ad9d20335764cb4f91feeb4ca129c4e782",
+      "bytes": 4153389
+    },
+    {
+      "dataset": "hospital_quality",
+      "url": "https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0",
+      "sha256": "611db6b9921096f32906a6bdae45ad9b247cb02438ffa69f22f4bdd0035d5d7e",
+      "bytes": 7780544
+    },
+    {
+      "dataset": "381368745_corewell-health-watervliet-hospital_standardcharges.csv",
+      "url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/blt2a8cca15ce55a867/381368745_corewell-health-watervliet-hospital_standardcharges.csv",
+      "sha256": "fab4112a55e8f52dcdc6a1d4206242c3d67d5251a2092c638d5787517c0c6a95",
+      "bytes": 10437446
+    },
+    {
+      "dataset": "382770076_corewell-health-reed-city-hospital_standardcharges.csv",
+      "url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/blt7b8f83368d2a07e4/382770076_corewell-health-reed-city-hospital_standardcharges.csv",
+      "sha256": "2a3800608ec486c0c40b3c81dccd4159a19e87f0783b2efc982fbcfbc02cf7e3",
+      "bytes": 11916363
+    },
+    {
+      "dataset": "381360562_corewell-health-pennock-hospital_standardcharges.csv",
+      "url": "https://assets.contentstack.io/v3/assets/blt3055f692fe7bf193/blt91237f6dd520443c/381360562_corewell-health-pennock-hospital_standardcharges.csv",
+      "sha256": "5ff895c4b5d1befe6b6c760db7087f23970a9d18ce5f92376e32e6da36014827",
+      "bytes": 17250924
+    }
+  ]
+}
