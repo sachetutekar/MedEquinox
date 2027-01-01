@@ -1,126 +1,139 @@
-# MedEquinox
+<p align="center">
+  <img src="assets/medequinox-logo.svg" alt="MedEquinox — Healthcare Price, Quality & Market Intelligence" width="900"/>
+</p>
 
-**Healthcare Price, Quality & Market Intelligence**
+<p align="center">
+  <a href="https://medequinox.onrender.com"><img alt="Open live demo" src="https://img.shields.io/badge/Live_Demo-Render-087F83?style=for-the-badge"/></a>
+  <a href="docs/technical-documentation.md"><img alt="Technical documentation" src="https://img.shields.io/badge/Technical_Documentation-Read-101F33?style=for-the-badge"/></a>
+  <a href="https://github.com/sachetutekar/MedEquinox/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/sachetutekar/MedEquinox?style=for-the-badge&color=087F83"/></a>
+</p>
 
-*Making fragmented healthcare economics data comparable, interpretable and actionable.*
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white"/>
+  <img alt="DuckDB demo" src="https://img.shields.io/badge/DuckDB-Live_Demo-FFF000?logo=duckdb&logoColor=black"/>
+  <img alt="Snowflake integration ready" src="https://img.shields.io/badge/Snowflake-Integration_Ready-29B5E8?logo=snowflake&logoColor=white"/>
+  <img alt="Automated test results" src="https://img.shields.io/badge/Automated_Tests-9%2F9_Passed-087F83"/>
+  <img alt="Public data" src="https://img.shields.io/badge/Data-Public_Aggregates-52687B"/>
+</p>
 
-Designed and developed by **Sachet Sandeep Utekar**.
+<p align="center"><strong>Designed and developed by Sachet Sandeep Utekar</strong></p>
 
-**[Explore the web application](https://medequinox.onrender.com)** · [Architecture](docs/architecture.md) · [Methodology](docs/methodology.md) · [Data provenance](data/snapshot_manifest.json)
-
-> The public demonstration uses a read-only DuckDB snapshot of real public data. Snowflake ingestion, role-based warehouse provisioning and Snowpark transformations are implemented as a ready-to-connect integration; authenticated execution is pending. Epic FHIR integration is sandbox-only and not authenticated. No patient records are used.
+<p align="center">
+  <a href="https://medequinox.onrender.com">Launch MedEquinox</a> ·
+  <a href="#explore-the-workbench">Explore features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#documentation-and-evidence">Documentation</a>
+</p>
 
 ---
 
-## Why MedEquinox?
+## What is MedEquinox?
 
-Healthcare analysts face a fundamental problem: submitted charges, Medicare reimbursements, posted cash prices, provider quality and hospital financial statements describe different things and are reported across disparate systems.
+**MedEquinox is a healthcare market intelligence and reproducible analytics research platform.** It brings together public Medicare utilization and payment observations, hospital quality information, cost reports, and selected cash-price disclosures in one analytical workbench.
 
-MedEquinox provides one analytical workbench to explore them **without conflating them**. Its goal is to help healthcare organizations make better-informed benchmarking, contracting, market-planning and financial research decisions using traceable public observations.
+Its core purpose is to make heterogeneous healthcare economics data comparable **without conflating the meanings of reimbursement, submitted charges, posted cash prices, quality ratings and hospital finances**.
 
-| Who benefits | What MedEquinox enables |
+> **Availability:** The public app is deployed on Render and operates with real public data using DuckDB. A Snowflake-native pipeline, Snowpark scoring, native Streamlit option and Epic FHIR R4 sandbox adapter are implemented but require authenticated setup and validation. No patient records are used.
+
+### Why it matters
+
+| Audience | Potential value |
 |---|---|
-| Hospitals and health systems | Compare service-level payment patterns and hospital financial indicators with relevant peers |
-| Payers and benefits teams | Explore comparable reimbursement benchmarks and model hypothetical contracting scenarios |
-| Healthcare consultants | Analyze state-level utilization, payment dispersion and data coverage |
-| Data and AI teams | Examine normalization, data lineage, robust peer scoring, temporal ML evaluation and warehouse migration design |
+| Healthcare providers | Identify historical service-level payment variation and examine reported hospital financial indicators. |
+| Payers and benefits teams | Compare equivalent service benchmarks and test explicit hypothetical contracting assumptions. |
+| Consulting and market analysts | Assess state-level utilization, payment patterns, provider coverage and data limitations. |
+| Data and AI teams | Study public-data ingestion, validation, temporal ML evaluation, robust peer analytics and a cloud warehouse migration design. |
 
-## Explore the product
+## Verified reference data
 
-| Workspace | What you can do |
-|---|---|
-| **Executive overview** | Examine year, region and service-specific utilization and weighted payment KPIs |
-| **Price intelligence** | Compare DRG/APC payment observations, peer dispersion and quality overlays; separately explore posted cash charges |
-| **Quality intelligence** | Review CMS overall stars, ownership and reported mortality, safety and readmission measures |
-| **Market intelligence** | Compare state-level utilization, reported payment and estimated aggregate expenditure |
-| **Financial analytics** | Examine hospital cost-report revenue, expenses, income and uncompensated care |
-| **Scenario simulator** | Estimate hypothetical gross and net payment differences using explicit volume, share and implementation-cost assumptions |
-| **Epic interoperability** | Inspect the R4 sandbox integration design and code-context workflow |
-| **Snowflake observatory** | Review source coverage, data checks, lineage and historical model evaluation; live query telemetry requires an authenticated Snowflake connection |
-
-## Data at a glance
-
-The reference snapshot was reproduced in the deployment review:
-
-| Public-data dataset | Records | Coverage |
+| Dataset | Record count | Coverage |
 |---|---:|---|
-| Medicare service observations | **501,566** | Inpatient 2022–2024; outpatient 2024 |
-| Hospital quality register | **5,435** | CMS hospital information snapshot |
-| Hospital cost reports | **6,026** | 2024 extract; one selected record per CCN |
-| Posted cash-price groups | **6,679** | Three Michigan Corewell hospitals; facility CPT/HCPCS disclosure subset |
-| Service-peer groups | **44,310** | State, year, service setting and service code |
+| Medicare service observations | **501,566** | 2022–2024 inpatient; 2024 outpatient |
+| Hospital quality records | **5,435** | CMS hospital information snapshot |
+| Hospital cost reports | **6,026** | 2024 extract; latest selected report per CCN |
+| Posted cash-price groups | **6,679** | Three Michigan Corewell hospitals |
+| Service-peer benchmark groups | **44,310** | Year, setting, state and service code |
 
-The [source manifest](data/snapshot_manifest.json) records source URLs, SHA-256 checksums, file sizes and build timestamp. [State benchmark data](data/state_benchmarks.csv) and [Michigan benchmark data](data/michigan_drg470_benchmark.csv) are provided as inspectable derived extracts. Hospital disclosure files are linked rather than re-hosted. Live-source rebuilds may change coverage and counts.
+These are published aggregate and provider-level records, not patient counts. Source URLs, SHA-256 digests, file sizes and the reference build timestamp are available in the [snapshot manifest](data/snapshot_manifest.json). A fresh build can change counts when upstream records change.
 
-## System architecture
+## Explore the workbench
+
+| Module | Analytical capabilities |
+|---|---|
+| **Executive overview** | Geographic, year and service-specific payment and utilization summaries. |
+| **Price intelligence** | Medicare DRG/APC benchmarks, state peer dispersion, quality overlay and separate posted-cash explorer. |
+| **Quality intelligence** | CMS overall ratings, ownership, safety, mortality and readmission indicator counts. |
+| **Market intelligence** | State-level tile map, weighted payment, reported volume and estimated aggregate expenditure. |
+| **Financial analytics** | Reported revenue, expenses, net income, beds and uncompensated care. |
+| **Scenario simulator** | User-controlled hypothetical gross/net payment difference with volume, share and implementation cost. |
+| **Epic interoperability** | FHIR R4 sandbox integration design for eligible service-code context; not a production EHR connection. |
+| **Snowflake observatory** | Coverage, data-quality checks, lineage, historical ML metrics and authenticated query-history design. |
+
+## Architecture
 
 ```mermaid
 flowchart TD
-    A[CMS utilization, quality and cost data] --> C[Public data ingestion]
-    B[Hospital cash-price disclosures] --> C
-    C --> D[Normalize, validate and hash sources]
-    D --> E[DuckDB read-only demo]
-    D -. optional authenticated pipeline .-> F[Snowflake stage and raw VARIANT]
-    F --> G[Typed SILVER views]
-    G --> H[GOLD analytics marts]
-    H --> I[Snowpark peer feature scoring]
-    F --> J[Streams and opt-in audit task]
-    E --> K[Read-only analytics API]
-    H -. optional live mode .-> K
-    I -. optional live mode .-> K
-    L[Epic FHIR sandbox adapter] -. authorized code context .-> K
-    K --> M[Interactive web dashboard]
+    CMS[CMS public datasets] --> ING[Fetch and hash sources]
+    MRF[Hospital cash disclosures] --> ING
+    ING --> N[Normalize and validate]
+    N --> DB[DuckDB read-only public demo]
+    N -. optional authenticated load .-> BR[Snowflake BRONZE / NDJSON / VARIANT]
+    BR --> SI[SILVER typed active-batch views]
+    SI --> GO[GOLD analytics marts and robust-gap UDF]
+    GO -. optional scoring .-> SP[Snowpark review signals]
+    BR --> AUD[Stream and suspended audit task]
+    DB --> API[Read-only Python analytics API]
+    GO -. authenticated mode .-> API
+    E[Epic FHIR sandbox adapter] -. authorized code context .-> API
+    API --> UI[Interactive web dashboard]
 ```
 
-| Layer | Technology and design |
+| Engineering layer | Technology |
 |---|---|
-| Application | Python HTTP API, JavaScript, HTML and CSS |
-| Analytics engine | DuckDB SQL (public demonstration) |
-| Data engineering | Source ingestion, typed normalization, deduplication, explicit provenance and checksums |
-| Statistical intelligence | Volume-weighted averages, provider/service peer medians and interquartile-range scoring |
-| Machine learning | Scikit-learn histogram gradient boosting with temporal holdout and simple baseline |
-| Target warehouse | Snowflake stages, VARIANT, SQL views, marts, Snowpark, role controls and opt-in tasks |
-| Interoperability | Epic FHIR R4 sandbox adapter, no authenticated production connection |
-| Hosting | Render free compute plan; automated build tests and database-readiness health check |
+| Application | Python HTTP API, JavaScript, HTML, CSS |
+| Analytics | DuckDB, SQL, robust peer statistics |
+| Data engineering | Source ingestion, typed normalization, SHA-256 lineage, duplicate / missing-data checks |
+| Applied ML | Scikit-learn histogram gradient boosting, historical temporal holdout and lagged baseline |
+| Target cloud warehouse | Snowflake stages, VARIANT, validated batch ledger, SQL marts, Snowpark and role controls |
+| Interoperability | Epic FHIR R4 sandbox adapter |
+| Hosting | Render free compute plan; test-gated builds and readiness health check |
 
-## Analytics and validation
+[Read the full architecture and engineering documentation](docs/technical-documentation.md).
 
-- **Weighted payment:** sum of reported volume × average payment, divided by total reported volume.
-- **Peer benchmark:** compare the same service code, region, setting and reporting year using a median and interquartile range. Groups with fewer than five observations or zero IQR are not anomaly-scored.
-- **Cash-price comparison:** separate five-character CPT/HCPCS facility disclosures, positive posted cash amounts and explicit settings; exclude modifier and drug-unit records.
-- **Quality context:** current overall hospital ratings are not historical procedure-specific outcome measures.
-- **Scenario sensitivity:** eligible volume × shifted share × (reference payment − alternative payment), minus implementation cost. A scenario is not a forecast or guarantee.
+## Analytics and model evaluation
 
-### Historical ML evaluation
+The service-peer benchmark uses a same-year, same-setting, same-state, same-code median and interquartile range:
 
-2022 features → 2023 training targets; 2023 features → 2024 holdout targets. Target-year volume and current quality are excluded as predictors.
+```text
+Weighted payment = SUM(volume × payment) / SUM(volume)
 
-| Metric | Historical result |
+Robust gap = (payment − peer median) / (Q3 − Q1)
+
+Scenario net difference =
+  eligible volume × shifted share × (reference payment − alternative payment)
+  − implementation cost
+```
+
+A robust score is undefined for peer groups with fewer than five observations or zero IQR. It is a descriptive review signal, not evidence of overpricing or fraud.
+
+### Temporal ML holdout
+
+| Metric | Result |
 |---|---:|
+| Training target / holdout target | 2023 / 2024 |
 | Training observations | 145,770 |
 | Held-out observations | 145,349 |
 | Gradient boosting MAE | $2,388.47 |
-| Prior-provider / peer fallback baseline MAE | **$2,342.99** |
+| Prior-provider/peer fallback MAE | **$2,342.99** |
 | Gradient boosting median absolute error | $849.28 |
 
-The simpler baseline outperformed gradient boosting on MAE. This is a historical comparison, not a prospective or clinical model. See [evaluation artifact](data/model_evaluation.json).
+The simple historical baseline achieved lower MAE. The project transparently reports this result rather than claiming that the ML model is superior. The public UI displays the evaluation artifact, not a prospective prediction service.
 
-### Deployment review
+## Demo walkthrough: Michigan
 
-- All nine automated API/data tests passed on the freshly rebuilt snapshot and Render build.
-- Python and JavaScript syntax checks passed; 17 local HTTP routes returned HTTP 200.
-- The reference snapshot contained **zero duplicate service keys** and **zero nonpositive service payments**.
-- Missing coverage is retained and reported: 2,269 unrated hospitals and 3,603 service rows without a matching quality record in the reproduced reference snapshot.
-- The health endpoint verifies that the demo service dataset is queryable before declaring readiness.
+Select **Michigan example** on the [live dashboard](https://medequinox.onrender.com). It opens 2024 inpatient DRG 470, major hip and knee joint replacement or reattachment of lower extremity without major complication or comorbidity.
 
-## Try a real-data example: Michigan
-
-1. Open the [dashboard](https://medequinox.onrender.com) and select **Michigan example**.
-2. Explore **2024 · Inpatient · DRG 470**, major hip and knee joint replacement or reattachment of lower extremity without major complication or comorbidity.
-3. Compare published payments, reported volume, current hospital-wide ratings and the Michigan peer benchmark.
-4. Explore the scenario simulator using a hypothetical eligible volume and implementation cost.
-
-| Reference snapshot measure | Result |
+| Reference snapshot | Observed value |
 |---|---:|
 | Facility observations | 37 |
 | Reported discharges | 1,129 |
@@ -128,35 +141,52 @@ The simpler baseline outperformed gradient boosting on MAE. This is a historical
 | Median average total payment | $16,099.43 |
 | Maximum average total payment | $23,498.23 |
 
-These are provider-level historical Original Medicare observations, not personal quotes, clinical recommendations, or evidence that transferring patients is feasible.
+Use the benchmark to explore geographic peer variation, then the simulator to inspect hypothetical payment differences. These are provider-level historical observations, **not individual cost estimates, clinical recommendations, or validated savings projections**.
 
-## Scaling roadmap
+## Validation and responsible engineering
 
-- Connect an authorized Snowflake account and validate the warehouse-native pipeline, role permissions, query telemetry and cost controls.
-- Expand machine-readable cash-price coverage using explicit service and setting compatibility.
-- Extend longitudinal model evaluation and monitoring as additional CMS releases become available.
-- Validate the Epic sandbox adapter with authorized test credentials before considering any governed clinical integration.
-
-## Technical documentation and evidence
-
-| Resource | Contents |
+| Test / quality check | Result |
 |---|---|
-| [Architecture](docs/architecture.md) | Data flow and application/warehouse design |
-| [Methodology](docs/methodology.md) | Definitions, analytics, validation and limitations |
-| [Snapshot manifest](data/snapshot_manifest.json) | Source provenance and checksums |
-| [State benchmark](data/state_benchmarks.csv) | Derived national/state data extract |
-| [Michigan DRG 470 benchmark](data/michigan_drg470_benchmark.csv) | Reproducible example observations |
-| [Model evaluation](data/model_evaluation.json) | Historical holdout metrics and baseline |
+| Python and JavaScript syntax | Passed |
+| Automated API/data tests | 9/9 passed locally and in Render build |
+| Local HTTP smoke tests | 17 successful route checks |
+| Live deployment and data checks | Verified HTTP 200; reference data counts reproduced |
+| Duplicate service keys | 0 |
+| Nonpositive service payments | 0 |
+| Unrated hospitals / unmatched service-to-quality rows | 2,269 / 3,603 (retained explicitly) |
 
-## Responsible use
+Native Snowflake and authenticated Epic execution have **not** yet been validated. The public demo does not pretend to return Snowflake query IDs, credits, or production EHR data.
 
-MedEquinox is a research prototype, not a clinical decision system, individualized price estimate or insurance recommendation. It uses public aggregate and provider-level records, not patient identifiers or protected health information. There is no official affiliation with CMS, Snowflake, Epic or the named providers.
+## Documentation and evidence
 
-Public documentation and selected data summaries are available here. Proprietary application source, server-side transformations and deployment configuration are maintained privately; browser-delivered frontend files remain inspectable by web visitors. Credentials are not published.
+| Resource | Description |
+|---|---|
+| [**Comprehensive technical documentation**](docs/technical-documentation.md) | System design, data engineering, analytical formulas, model evaluation, warehouse design, security, verification and roadmap |
+| [Technical architecture](docs/architecture.md) | System boundaries, analytical layers and logical data model |
+| [Methodology & limitations](docs/methodology.md) | Data definitions, quality assumptions and interpretation boundaries |
+| [Source manifest](data/snapshot_manifest.json) | Upstream official URLs, record counts, digest and build metadata |
+| [State benchmark data](data/state_benchmarks.csv) | Derived public-data summary |
+| [Michigan example data](data/michigan_drg470_benchmark.csv) | Reference DRG 470 benchmark observations |
+| [Model evaluation](data/model_evaluation.json) | Historical temporal holdout and baseline metrics |
+| [GitHub releases](https://github.com/sachetutekar/MedEquinox/releases) | Versioned documentation and release notes |
 
-The free hosted demonstration may take roughly a minute to wake after inactivity and is subject to Render's shared free-instance and usage limits. It is not a production SLA.
+## Future scaling
+
+- Provision an authorized Snowflake trial and validate the real warehouse-native ingestion, query history, Snowpark results and cost controls.
+- Expand compatible cash-price source coverage and provenance by region.
+- Add new reporting cohorts and temporal ML evaluation as public releases become available.
+- Validate Epic sandbox access using authorized test credentials.
+- Add production authentication, governance, load testing and operational observability before institutional deployment.
+
+## Governance and copyright
+
+This is an independent public-data research prototype, not a clinical decision system, insurance recommendation, or personalized price estimator. It does not use protected patient information or claim official affiliation with CMS, Snowflake, Epic, or named hospitals.
+
+The application backend, executable transforms and deployment configuration remain in a **private source repository**. The public repository contains technical design, methodology and selected data summaries. Public browser assets are inspectable by visitors. The free hosted demo may experience cold starts and shared usage limits.
 
 ---
 
-**Made by Sachet Sandeep Utekar**  
-© 2027 Sachet Sandeep Utekar. Original data sources retain their respective terms.
+<p align="center">
+  <strong>Made by Sachet Sandeep Utekar</strong><br/>
+  © 2027 Sachet Sandeep Utekar. Original source datasets retain their applicable terms.
+</p>
